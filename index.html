@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c9a57a">
+<title>우리 사이, 세 컷 | 필름한칸</title>
+<meta name="description" content="오늘 우리에게 어울리는 세 컷 포즈를 골라봐요.">
+<meta property="og:title" content="우리 사이, 세 컷">
+<meta property="og:description" content="오늘 우리에게 어울리는 세 컷 포즈를 골라봐요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Song+Myung&display=swap" rel="stylesheet">
+
+<script>
+/* ───────── 설정값: 여기만 고치면 돼요 ─────────
+   따옴표 사이에 실제 인스타그램 주소를 넣어 주세요.
+   예: "https://www.instagram.com/계정이름/"
+   비워 두면 버튼을 눌렀을 때 "준비 중"이라고 안내합니다. */
+const CONFIG = {
+  instagramUrl: ""
+};
+</script>
+
+<style>
+:root{
+  --kraft:#c9a57a; --kraft-deep:#b28b5e; --paper:#f6ecd8; --ink:#3a2416; --red:#b8261b; --red-deep:#8d1a12;
+  --display:"Song Myung","Nanum Myeongjo",AppleMyungjo,serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background-color:var(--kraft);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .14 0 0 0 0 .06 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  color:var(--ink);font:400 16px/1.6 var(--body);word-break:keep-all;overflow-wrap:break-word;
+}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.25;text-wrap:balance}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+#app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;font-weight:600;font-size:17px;text-align:center;transition:transform .12s,background .15s}
+.btn:active{transform:translateY(2px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-deep)}
+.btn.red:active{box-shadow:0 1px 0 var(--red-deep)}
+.btn.red:disabled{background:transparent;border:1.5px dashed var(--ink);color:var(--ink);box-shadow:none;cursor:default;transform:none}
+.btn.paper{background:var(--paper)}
+
+/* 시작 화면 */
+.label{background:var(--red);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 24px 14px}
+.label b{font:400 25px/1.2 var(--display);display:block}
+.label span{font-size:14px}
+.start{flex:1;display:flex;flex-direction:column}
+.strip{flex:1;display:flex;align-items:center;min-height:210px;padding:26px 0}
+.film{flex:none;width:118%;margin-left:-9%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:24px 8px;transform:rotate(-5deg);background:
+  linear-gradient(90deg,transparent 25%,var(--kraft) 25% 75%,transparent 75%) 0 8px/18px 9px repeat-x,
+  linear-gradient(90deg,transparent 25%,var(--kraft) 25% 75%,transparent 75%) 0 calc(100% - 8px)/18px 9px repeat-x,#1d1512}
+.film .frame{padding:0!important;background:none!important}
+.film .scene{box-shadow:none!important}
+.start-copy{padding:0 24px calc(28px + env(safe-area-inset-bottom))}
+.start-copy h1{font-size:clamp(42px,13.4vw,58px);line-height:1.12}
+.start-copy p{margin:12px 0 24px;font-size:17px}
+
+/* 질문 화면 */
+.quiz{flex:1;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
+.back{border:0;background:none;min-height:44px;padding:0 8px 0 0;font-size:15px}
+.steps{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.steps i{height:10px;border-radius:2px;border:1.5px solid var(--ink)}
+.steps i.on{background:var(--red);border-color:var(--red)}
+.bar output{font-weight:600;font-variant-numeric:tabular-nums}
+.finder{align-self:center;position:relative;width:min(70vw,34vh,300px);margin:4px 0 0;padding:12px}
+.finder::before{content:"";position:absolute;inset:0;pointer-events:none;
+  --l:linear-gradient(var(--ink) 0 0);
+  background:var(--l) 0 0/22px 2px,var(--l) 0 0/2px 22px,var(--l) 100% 0/22px 2px,var(--l) 100% 0/2px 22px,var(--l) 0 100%/22px 2px,var(--l) 0 100%/2px 22px,var(--l) 100% 100%/22px 2px,var(--l) 100% 100%/2px 22px;background-repeat:no-repeat}
+fieldset{border:0;padding:0;min-width:0}
+.ask{padding:16px 20px 12px;flex:1}
+.ask h1{font-size:26px;margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opts.c3{grid-template-columns:repeat(3,1fr)}
+.opts.c2{grid-template-columns:repeat(2,1fr)}
+.opt{position:relative;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tile{display:flex;align-items:center;gap:10px;height:100%;min-height:64px;padding:8px;background:var(--paper);border:2px solid transparent;border-radius:6px;line-height:1.35}
+.tile b{font-weight:600;display:block}
+.tile small{font-size:13px;display:block;margin-top:2px}
+.tile .shot{flex:none;width:68px}
+.c3 .tile{justify-content:center;font:400 28px var(--display);min-height:84px}
+.rows .tile{padding:12px;gap:16px}
+.rows .tile .shot{width:min(44vw,25vh,190px)}
+.rows .tile b{font:400 23px/1.25 var(--display)}
+.rows .tile small{font-size:15px;margin-top:6px;line-height:1.5}
+.opt input:checked+.tile{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.opt input:focus-visible+.tile{outline:3px solid var(--ink);outline-offset:3px}
+.next{position:sticky;bottom:0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--kraft) 30%)}
+
+/* 포즈 사진: 배경과 프레임 시안 */
+.shot{container-type:inline-size;width:100%}
+.frame{position:relative;padding:4cqw}
+.scene{position:relative;aspect-ratio:1;overflow:hidden}
+.scene>i{position:absolute;display:block}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig{fill:var(--fig);stroke:var(--line);stroke-width:2.6;stroke-dasharray:6.5 4.5;stroke-linecap:round;stroke-linejoin:round}
+.lead .fig{stroke-width:3.4}
+.face{fill:var(--line);stroke:none}
+.mouth{fill:none;stroke:var(--line);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mouth.open{fill:var(--line)}
+.tag circle{fill:var(--line)} .tag text{fill:var(--fig);font:600 13px var(--body);text-anchor:middle}
+.tag.lead circle{fill:var(--red);stroke:#fff;stroke-width:1.5} .tag.lead text{fill:#fff}
+
+.none .frame{background:var(--paper)}
+.none .scene{--fig:#f6ecd8;--line:#3a2416;background:#dcc49d}
+
+.cinema .frame{padding:6.25cqw;background:radial-gradient(circle,#f4cd74 1.1cqw,#f4cd7433 1.3cqw 2cqw,transparent 2.3cqw) 0 0/6.25cqw 6.25cqw,#1a0f12}
+.cinema .scene{--fig:#f0dcb4;--line:#3a1820;background:repeating-linear-gradient(90deg,#4d101c 0,#7c2030 4cqw,#4d101c 8cqw)}
+.cinema .d1{inset:9% 15% 34%;background:radial-gradient(circle at 50% 40%,#66758a,#2f3b4d 80%);border:1.4cqw solid #1a0f12}
+.cinema .d2{inset:0 0 30%;background:linear-gradient(#fbe9c455,#fbe9c40d);clip-path:polygon(47% 0,53% 0,92% 100%,8% 100%)}
+.cinema .d3{inset:74% 0 0;background:radial-gradient(ellipse 48% 70% at 50% 62%,#a12b34 96%,transparent) 0 0/16.66% 100%,#2a0b12}
+
+.lab .frame{padding:9cqw 3cqw;background:linear-gradient(90deg,transparent 24%,#ecdcbd 24% 76%,transparent 76%) 0 2.4cqw/6.25cqw 4.2cqw repeat-x,linear-gradient(90deg,transparent 24%,#ecdcbd 24% 76%,transparent 76%) 0 calc(100% - 2.4cqw)/6.25cqw 4.2cqw repeat-x,#17110f}
+.lab .scene{--fig:#f3d3ae;--line:#3f0e0a;background:radial-gradient(circle at 78% 12%,#e2573a,#96251a 38%,#3f0e0a 88%)}
+.lab .d1{inset:11% 0 60%;border-top:.8cqw solid #1c0705;background:linear-gradient(90deg,transparent 14%,#1c0705 14% 22%,#d9824f 22% 64%,#1c0705 64% 72%,transparent 72%) 0 0/20% 100%}
+.lab .d2{inset:11% 0 60%;background:linear-gradient(transparent 82%,#1c0705 82%) 0 0/100% 33.3%}
+.lab .d3{inset:78% 0 0;background:linear-gradient(90deg,transparent 12%,#c98e62 12% 88%,transparent 88%) 0 24%/33.3% 26% repeat-x,#260a07}
+
+.card-p .frame{padding:6.5cqw;background:repeating-linear-gradient(135deg,#b4493b 0 3cqw,#f1e4c8 3cqw 6cqw,#55748a 6cqw 9cqw,#f1e4c8 9cqw 12cqw)}
+.card-p .scene{--fig:#f8efdc;--line:#38261c;box-shadow:0 0 0 3.5cqw #f1e4c8;background:linear-gradient(#a9c0b8,#eedbb0 62%)}
+.card-p .d1{width:24%;aspect-ratio:1;left:12%;top:12%;border-radius:50%;background:#e9a467}
+.card-p .d2{inset:44% -20% 0 24%;border-radius:50% 50% 0 0;background:#93a27d}
+.card-p .d3{inset:66% 0 0;background:repeating-linear-gradient(#6f98a0 0 3cqw,#83a9ac 3cqw 6cqw)}
+.card-p .d4{width:25%;aspect-ratio:1;right:4%;top:4%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 2.4cqw,#6b4a3a99 2.4cqw 3cqw)}
+
+.studio .frame{padding:8cqw;background:linear-gradient(135deg,#6b4a2e 4cqw,transparent 0) 6cqw 6cqw/12cqw 12cqw,linear-gradient(225deg,#6b4a2e 4cqw,transparent 0) calc(100% - 6cqw) 6cqw/12cqw 12cqw,linear-gradient(45deg,#6b4a2e 4cqw,transparent 0) 6cqw calc(100% - 6cqw)/12cqw 12cqw,linear-gradient(315deg,#6b4a2e 4cqw,transparent 0) calc(100% - 6cqw) calc(100% - 6cqw)/12cqw 12cqw,#eadbbd;background-repeat:no-repeat;box-shadow:inset 0 0 0 1.2cqw #eadbbd,inset 0 0 0 1.8cqw #a98a5e}
+.studio .scene{--fig:#f3e6ca;--line:#35251a;background:radial-gradient(circle at 30% 30%,#a9a27c 0,transparent 45%),radial-gradient(circle at 75% 45%,#99926a 0,transparent 40%),#77704f}
+.studio .d1{inset:0 78% 0 0;background:repeating-linear-gradient(90deg,#6e3a2a 0,#96543c 3.5cqw,#6e3a2a 7cqw);border-radius:0 0 60% 0}
+.studio .d2{inset:80% 0 0;background:repeating-linear-gradient(90deg,#8d6238 0 12cqw,#7b532e 12cqw 12.7cqw)}
+.studio .d3{inset:42% 5% 14% 79%;background:linear-gradient(#d8c39a 12%,transparent 12% 88%,#d8c39a 88%),linear-gradient(90deg,transparent 18%,#c5ae83 18% 82%,transparent 82%)}
+
+.hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+
+/* 결과 화면 */
+.result{padding:0 0 calc(36px + env(safe-area-inset-bottom));
+  --name:clamp(38px,12.3vw,54px);
+  /* 화면 높이에 맞춰 사진 크기를 줄여 카드가 한 화면에 들어오게 */
+  --photo:clamp(180px,min(74.7vw,(100vh - 246px - 2.2*var(--name) - env(safe-area-inset-top))/1.13),330px)}
+@supports (height:100svh){.result{--photo:clamp(180px,min(74.7vw,(100svh - 246px - 2.2*var(--name) - env(safe-area-inset-top))/1.13),330px)}}
+.band{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;padding:env(safe-area-inset-top) 22px 0;min-height:calc(46px + env(safe-area-inset-top))}
+.band h1{font:400 15px/1.4 var(--body)}
+.band b{font:400 19px/1.2 var(--display)}
+.name{font-size:var(--name);line-height:1.1;letter-spacing:-.01em;padding:20px 22px 0}
+.name span{display:block;white-space:nowrap}
+.msg{padding:10px 22px 0;font-size:15.5px;line-height:1.5;text-wrap:balance}
+.cuts{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;padding:0 22px;margin-top:16px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cuts::-webkit-scrollbar{display:none}
+.cuts::after{content:"";flex:0 0 calc(100% - var(--photo) - 12px)}
+.cut{flex:0 0 var(--photo);scroll-snap-align:start}
+.info{padding:12px 22px 0;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-content:start;min-height:100px}
+.info .no{grid-row:span 2;font:400 34px/1 var(--display);padding-top:2px;font-variant-numeric:tabular-nums}
+.info h3{font-size:20px}
+.info p{font-size:14.5px;line-height:1.45}
+.flash .scene::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.pager{grid-column:1/-1;display:grid;grid-template-columns:54px 1fr 54px;gap:10px}
+.step{border:1.5px solid var(--ink);border-radius:6px;background:none;display:grid;place-items:center}
+.step:disabled{opacity:.35;cursor:default}
+.step svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acts{padding:16px 14px 0;display:grid;grid-template-columns:3fr 2fr;gap:12px}
+.visit{margin:30px 14px 0;padding-top:22px;border-top:1.5px dashed var(--ink);text-align:center}
+.visit p{margin-bottom:14px}
+.linkbox{grid-column:1/-1;font-size:14px}
+.linkbox input{width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);font:inherit;font-size:16px;color:inherit}
+
+/* 포즈 고르기 창 */
+dialog{border:0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));margin:auto auto 0;width:100%;max-width:440px;max-height:88vh;background:var(--paper);color:var(--ink);border-radius:14px 14px 0 0;overflow:auto}
+dialog::backdrop{background:#24140ab3}
+dialog[open]{animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog h2{font-size:24px}
+dialog>p{font-size:15px;margin:4px 0 14px}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.pick{border:0;background:none;padding:0;text-align:center;font-size:14px;line-height:1.35;display:flex;flex-direction:column;gap:7px}
+.pick:active{transform:scale(.97)}
+
+#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:calc(100% - 40px);width:max-content;background:var(--ink);color:#fff;padding:13px 20px;border-radius:6px;opacity:0;pointer-events:none;transition:.2s;z-index:5;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>이 테스트는 자바스크립트를 켜야 볼 수 있어요.</noscript>
+
+<script>
+/* ───────── 선택지와 결과 문구 ───────── */
+const BACKDROPS = { cinema:"심야 극장", lab:"필름 작업실", "card-p":"빛바랜 여행 엽서", studio:"오래된 사진관" };
+const RESULTS = {
+  lead:  { mode:"close", concept:"poster",  name:"우리끼리 주연", lines:["우리끼리","주연"], msg:"오늘의 주연은 우리예요. 한 사람을 중심으로 모여 첫 장면을 찍어봐요." },
+  first: { mode:"shy",   concept:"poster",  name:"첫 장면의 우리", lines:["첫 장면의","우리"], msg:"각자 다른 곳을 바라봐요. 시선이 갈라지는 순간, 영화의 첫 장면처럼." },
+  smile: { mode:"close", concept:"friends", name:"나란히 웃는 사이", lines:["나란히","웃는 사이"], msg:"옆 친구 쪽으로 살짝 기대 봐요. 오늘 같이 웃었던 표정 그대로." },
+  each:  { mode:"shy",   concept:"friends", name:"각자의 표정, 한 프레임", lines:["각자의 표정,","한 프레임"], msg:"나란히 서고 시선은 편한 곳으로. 각자의 표정으로 한 컷을 채워봐요." }
+};
+const QUESTIONS = [
+  { key:"n",       title:"오늘 몇 명이서 찍어요?",         cls:"c3" },
+  { key:"bg",      title:"어떤 배경에 오늘을 담을까요?",   cls:"c2" },
+  { key:"mode",    title:"오늘 우리 사이는 어떤 모드?",     cls:"rows" },
+  { key:"concept", title:"어떤 사진처럼 찍고 싶어요?",     cls:"rows" }
+];
+
+/* ───────── 자리 배치 ─────────
+   [가로 위치, 어깨 높이, 크기]. 영화 포스터는 맨 앞이 1번(주연). */
+const SPOTS = {
+  tri:  { 2:[[122,206,1.2],[214,142,.92]], 3:[[150,208,1.2],[70,146,.86],[230,146,.86]], 4:[[150,218,1.12],[56,156,.8],[150,122,.74],[244,156,.8]] },
+  diag: { 2:[[98,202,1.25],[208,146,.92]], 3:[[84,208,1.2],[170,154,.9],[246,124,.7]], 4:[[74,212,1.2],[152,164,.9],[215,132,.72],[266,110,.56]] },
+  low:  { 2:[[122,238,1.15],[206,140,1]],  3:[[150,240,1.15],[84,142,.94],[216,142,.94]], 4:[[150,244,1.1],[58,152,.84],[150,128,.84],[242,152,.84]] },
+  line: { 2:[[100,166,1.2],[200,166,1.2]], 3:[[58,168,1],[150,168,1],[242,168,1]], 4:[[42,170,.8],[114,170,.8],[186,170,.8],[258,170,.8]] }
+};
+/* 팔 모양: [팔꿈치, 손]. 바깥쪽이 + */
+const ARMS = {
+  down:[[40,52],[37,96]], pocket:[[50,46],[32,84]], hip:[[62,42],[32,76]], v:[[54,36],[42,-14]], cheek:[[42,46],[19,-14]],
+  up:[[50,-26],[46,-70]], hug:[[58,12],[90,4]], point:[[58,12],[92,-10]], cross:[[42,42],[-14,36]], chin:[[34,52],[7,-6]],
+  visor:[[56,-10],[20,-50]], wave:[[52,38],[60,-6]], box:[[50,24],[27,-30]]
+};
+const side = p => p[0] < 150 ? -1 : 1;           // 화면 왼쪽 / 오른쪽
+const O = n => n===2 ? "2번은" : n===3 ? "2·3번은" : "2·3·4번은";
+const All = n => n===2 ? "둘 다" : n===3 ? "셋 다" : "넷 다";
+
+/* 포즈 하나 = 이름, 자리, 사람별 동작(i번째, 인원, 위치), 안내 문구.
+   l·r은 화면 왼쪽/오른쪽 팔, g는 시선 [좌우, 위아래], m은 입 모양, t는 기울기 */
+const POSES = {
+  lead:[
+    ["주연 등장","tri",(i,n,p)=>i?(i===2&&n===4?{l:"up",r:"up",m:"open"}:side(p)<0?{l:"down",r:"point",g:[.8,.4],m:"open"}:{l:"point",r:"down",g:[-.8,.4],m:"open"}):{l:"hip",r:"hip",m:"open"},
+      n=>`1번은 앞으로 나와 허리에 손을 올려요. ${n===4?"2·4번은 1번을 가리키고, 3번은 뒤에서 만세를 해요":O(n)+" 뒤에서 1번을 가리키며 활짝 웃어요"}.`],
+    ["어깨 뒤에서 빼꼼","tri",(i,n,p)=>i?{l:side(p)<0?"down":"v",r:side(p)<0?"v":"down",t:i===2&&n===4?0:-side(p)*10,m:"smile"}:{l:"cheek",r:"cheek",m:"smile"},
+      n=>`1번은 앞에서 두 손을 볼에 대요. ${O(n)} 1번 어깨 뒤로 ${n===2?"고개를 빼꼼 내밀어요":"나눠 서서 빼꼼 내다봐요"}.`],
+    ["엔딩 크레딧 만세","low",(i,n,p)=>i?{l:side(p)<0||i===2&&n===4?"up":"down",r:side(p)<0&&!(i===2&&n===4)?"down":"up",m:"open"}:{l:"v",r:"v",m:"open"},
+      n=>`1번은 앞에 앉아 두 손으로 브이. ${O(n)} 뒤에 서서 ${n===2?"바깥쪽 팔을":"팔을"} 번쩍 들어요.`],
+    ["한 줄로 출동","diag",i=>i?{l:"down",r:"up",m:"open",t:4}:{l:"hip",r:"hip",m:"smile",t:-3},
+      n=>`1번이 맨 앞에 서고, ${O(n)} 뒤로 ${n===2?"한 걸음 물러나":"한 걸음씩 물러나"} 한 손을 들어요.`],
+    ["손가락 필름 네모","tri",(i,n,p)=>i?{l:"down",r:"down",g:[-side(p)*.7*(i===2&&n===4?0:1),.5],m:"smile",t:-side(p)*5}:{l:"box",r:"box",m:"smile"},
+      n=>`1번은 얼굴 옆에 손가락으로 네모를 만들어요. ${O(n)} 뒤에서 그 네모를 들여다봐요.`],
+    ["주연을 소개합니다","low",(i,n,p)=>i?{l:side(p)<0&&!(i===2&&n===4)?"hip":"wave",r:side(p)<0||i===2&&n===4?"wave":"hip",m:"open"}:{l:"cheek",r:"cheek",m:"open"},
+      n=>`1번은 앞에 앉아 꽃받침을 해요. ${O(n)} 뒤에 서서 손바닥을 펴고 1번을 소개해요.`]
+  ],
+  first:[
+    ["갈라지는 시선","tri",(i,n,p)=>i?{l:"pocket",r:"pocket",g:i===2&&n===4?[0,-1]:[side(p),0]}:{l:"cross",r:"cross",g:[-.9,-.4]},
+      n=>`1번은 앞에서 팔짱을 끼고 왼쪽 위를 봐요. ${n===2?"2번은 뒤에서 오른쪽을 봐요":n===3?"2번은 왼쪽, 3번은 오른쪽 먼 곳을 봐요":"2번은 왼쪽, 3번은 위, 4번은 오른쪽을 봐요"}.`],
+    ["멀리 보는 주연","diag",i=>i?{l:"pocket",r:"down",g:[i%2?-1:0,i%2?0:1]}:{l:"down",r:"visor",g:[1,-.2]},
+      n=>`1번은 이마에 손을 대고 오른쪽 먼 곳을 봐요. ${n===2?"2번은 뒤에서 왼쪽을 봐요":n===3?"2번은 왼쪽, 3번은 발끝을 봐요":"2·4번은 왼쪽, 3번은 발끝을 봐요"}.`],
+    ["앉아 있는 주인공","low",(i,n,p)=>i?{l:"cross",r:"cross",g:i===2&&n===4?[0,-1]:[side(p),-.2]}:{l:"down",r:"chin",g:[-.5,1]},
+      n=>`1번은 앞에 앉아 턱에 손을 대고 아래를 봐요. ${O(n)} 뒤에서 팔짱을 끼고 ${n===2?"바깥쪽을":"서로 다른 쪽을"} 봐요.`],
+    ["지나가는 사람들","diag",i=>i?{l:"down",r:"pocket",g:[i%2?1:-1,0],t:i%2?6:-6}:{l:"pocket",r:"pocket",g:[0,0]},
+      n=>`1번만 카메라를 봐요. ${O(n)} 모르는 사이처럼 ${n===2?"옆을 보며":"서로 다른 쪽을 보며"} 뒤를 지나가요.`],
+    ["대답을 기다리는 장면","tri",(i,n,p)=>i?{l:"pocket",r:"pocket",g:i===2&&n===4?[0,1]:[-side(p),.5]}:{l:"down",r:"cross",g:[.9,-.6]},
+      n=>`1번은 못 들은 척 오른쪽 위를 봐요. ${O(n)} 뒤에서 1번의 대답을 기다려요.`],
+    ["필름이 멈춘 순간","low",(i,n,p)=>i?{l:side(p)<0?"visor":"down",r:side(p)<0?"down":"visor",g:[side(p),0],m:"o"}:{l:"pocket",r:"wave",g:[-.8,0],m:"o"},
+      n=>`1번은 앞에 앉아 한 손을 들다 멈춰요. ${O(n)} 뒤에서 이마에 손을 대고 ${n===2?"딴 곳을":"각자 다른 곳을"} 봐요.`]
+  ],
+  smile:[
+    ["옆으로 살짝 기대기","line",(i,n)=>{const d=n===3?[1,0,-1][i]:i%2?-1:1;return{l:"down",r:"down",t:d*9,g:[d*.5,0],m:"smile"}},
+      n=>n===2?"1번과 2번이 서로의 어깨 쪽으로 살짝 기대요. 머리가 가까워질 만큼만요.":n===3?"2번은 가운데에 똑바로 서고, 1·3번이 2번 쪽으로 살짝 기대요.":"1·2번, 3·4번이 짝을 지어 서로에게 살짝 기대요."],
+    ["나란히 어깨동무","line",(i,n)=>({l:i?"hug":"v",r:i<n-1?"hug":"v",m:"open"}),
+      n=>`옆 친구 어깨에 팔을 올려요. ${n===2?"남은 손은 둘 다":`양 끝 1·${n}번은 남은 손으로`} 브이.`],
+    ["볼 옆에 브이","line",(i,n)=>({l:i%2?"down":"v",r:i%2?"v":"down",t:i%2?-4:4,m:"smile"}),
+      n=>`${All(n)} 볼 옆에 브이를 하나씩. ${n===2?"서로 바깥쪽 손을 들어요.":n===3?"1·3번은 화면 왼쪽 손, 2번은 오른쪽 손이에요.":"옆 친구와 손 방향을 번갈아 들어요."}`],
+    ["다 같이 만세","line",()=>({l:"up",r:"up",m:"open"}),
+      n=>`하나, 둘, 셋에 ${All(n)} 두 팔을 번쩍. ${n===4?"옆 친구와 팔이 겹쳐도 좋아요":"고개도 살짝 들어 봐요"}.`],
+    ["나란히 꽃받침","line",(i)=>({l:"cheek",r:"cheek",t:i%2?5:-5,m:"smile"}),
+      n=>`${All(n)} 두 손을 턱 아래에 모아요. ${n===2?"고개는 서로 바깥으로 기울여요":"고개는 옆 친구와 반대로 기울여요"}.`],
+    ["오늘 제일 웃긴 친구","line",(i,n)=>{const c=n===2?1:n===3?1:2;return i===c?{l:"cheek",r:"cheek",m:"open"}:i<c?{l:"down",r:"point",g:[.8,0],m:"open"}:{l:"point",r:"down",g:[-.8,0],m:"open"}},
+      n=>n===2?"1번이 2번을 가리켜요. 2번은 두 손을 볼에 대고 활짝 웃어요.":n===3?"1·3번이 가운데 2번을 가리켜요. 2번은 두 손을 볼에 대고 웃어요.":"1·2·4번이 3번을 가리켜요. 3번은 두 손을 볼에 대고 웃어요."]
+  ],
+  each:[
+    ["시선은 편한 곳으로","line",(i,n)=>({l:"pocket",r:"pocket",g:[[-1,0],[.9,-.6],[0,1],[1,0]][i]}),
+      n=>`주머니에 손을 넣고 나란히 서요. ${n===2?"1번은 왼쪽, 2번은 오른쪽 위를 봐요":n===3?"왼쪽, 오른쪽 위, 발끝. 셋이 다른 곳을 봐요":"왼쪽, 오른쪽 위, 발끝, 오른쪽. 넷이 다른 곳을 봐요"}.`],
+    ["팔짱 끼고 한 컷","line",(i)=>({l:"cross",r:"cross",g:[i%2?1:-1,0],t:i%2?3:-3}),
+      n=>`${All(n)} 팔짱을 끼고 ${n===2?"서로 반대쪽을":"한 명씩 번갈아 왼쪽과 오른쪽을"} 봐요. 입은 가볍게 다물어요.`],
+    ["한 명만 카메라 보기","line",(i,n)=>i===(n===2?0:1)?{l:"wave",r:"down",m:"small"}:{l:"pocket",r:"down",g:[i%2?1:i?1:-1,-.3]},
+      n=>`${n===2?"1번":"2번"}만 카메라를 보고 작게 손을 들어요. ${n===2?"2번은":n===3?"1·3번은":"1·3·4번은"} 못 본 척 바깥쪽을 봐요.`],
+    ["턱 괴고 딴생각","line",(i)=>({l:i%2?"cross":"chin",r:i%2?"chin":"cross",g:[i%2?.8:-.8,-.9]}),
+      n=>`${All(n)} 한 손을 턱에 대고 위쪽을 봐요. ${n===2?"시선은 서로 반대로":"시선은 옆 친구와 엇갈리게"} 두어요.`],
+    ["조금 어색한 인사","line",(i,n)=>({l:i%2?"down":"wave",r:i%2?"wave":"down",g:[i%2?-.4:.4,0],m:"small"}),
+      n=>`${All(n)} 한 손만 작게 들어요. ${n===2?"서로를 보다 말고":"옆 친구를 보다 말고"} 카메라 쪽으로 살짝 웃어요.`],
+    ["각자 먼 산 보기","line",(i)=>({l:i%2?"pocket":"visor",r:i%2?"visor":"pocket",g:[i%2?1:-1,-.2],m:"o"}),
+      n=>`${All(n)} 이마에 손을 대고 먼 곳을 봐요. ${n===2?"1번은 왼쪽, 2번은 오른쪽이에요":"옆 친구와 반대 방향이면 돼요"}.`]
+  ]
+};
+
+/* ───────── 점선 사람 그리기 ───────── */
+function capsule(a,b,w){
+  const dx=b[0]-a[0], dy=b[1]-a[1], len=Math.hypot(dx,dy), deg=Math.atan2(dy,dx)*180/Math.PI;
+  return `<rect class="fig" x="${-w}" y="${-w}" width="${(len+2*w).toFixed(1)}" height="${2*w}" rx="${w}" transform="translate(${a}) rotate(${deg.toFixed(1)})"/>`;
+}
+function arm(kind,s){
+  const [e,h]=ARMS[kind].map(q=>[q[0]*s,q[1]]), sh=[25*s,8];
+  let out=capsule(sh,e,8)+capsule(e,h,7);
+  if(kind==="v") out=capsule(h,[h[0]-4,h[1]-19],3.4)+capsule(h,[h[0]+7,h[1]-18],3.4)+out;
+  if(kind==="box") out+=capsule(h,[h[0],h[1]-20],3.4)+capsule(h,[h[0]-13*s,h[1]+2],3.4);
+  return out;
+}
+function person(spot,a,lead){
+  const [x,y,s]=spot, g=a.g||[0,0], gx=g[0]*9, gy=g[1]*6, my=-26+gy*.7;
+  const mouth={ open:`<path class="mouth open" d="M${gx-8} ${my-1}h16q-1 10-8 10t-8-10z"/>`, smile:`<path class="mouth" d="M${gx-7} ${my}q7 8 14 0"/>`,
+    small:`<path class="mouth" d="M${gx-5} ${my+1}q5 4 10 0"/>`, o:`<circle class="mouth" cx="${gx}" cy="${my+2}" r="3"/>` }[a.m] || `<path class="mouth" d="M${gx-5} ${my+2}h10"/>`;
+  return `<g class="${lead?"lead":""}" transform="translate(${x} ${y}) scale(${s}) rotate(${a.t||0} 0 110)">
+    <path class="fig" d="M-31 10Q-31-6-13-9H13Q31-6 31 10L41 420H-41Z"/><ellipse class="fig" cx="0" cy="-36" rx="21.5" ry="24"/>
+    <circle class="face" cx="${gx-7.5}" cy="${-39+gy}" r="2.7"/><circle class="face" cx="${gx+7.5}" cy="${-39+gy}" r="2.7"/>${mouth}
+    ${arm(a.l||"down",-1)}${arm(a.r||"down",1)}</g>`;
+}
+function figures(type,idx,n){
+  const [,layout,act]=POSES[type][idx], spots=SPOTS[layout][n], poster=layout!=="line";
+  const list=spots.map((p,i)=>({p,i,a:act(i,n,p)}));
+  const drawn=[...list].sort((a,b)=>a.p[2]-b.p[2]||a.i-b.i).map(o=>person(o.p,o.a,poster&&!o.i)).join("");
+  const tags=list.map(({p,i,a})=>{
+    const t=(a.t||0)*Math.PI/180, r=185*p[2], x=p[0]+Math.sin(t)*r, y=p[1]+110*p[2]-Math.cos(t)*r;
+    return `<g class="tag ${poster&&!i?"lead":""}" transform="translate(${x.toFixed(1)} ${Math.max(12,y).toFixed(1)})"><circle r="10"/><text y="4.6">${i+1}</text></g>`;
+  }).join("");
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="${n}명 점선 자리 안내: ${POSES[type][idx][0]}">${drawn}${tags}</svg>`;
+}
+const shot=(bg,inner="")=>`<div class="shot ${bg||"none"}"><div class="frame"><div class="scene"><i class="d1"></i><i class="d2"></i><i class="d3"></i><i class="d4"></i>${inner}</div></div></div>`;
+
+/* ───────── 상태와 공유 링크 ───────── */
+const fresh=()=>({screen:"start",q:0,n:null,bg:null,mode:null,concept:null,cuts:[0,1,2],cur:0});
+let S=fresh();
+const app=document.getElementById("app"), sheet=document.getElementById("sheet"), toastEl=document.getElementById("toast");
+const $=(s,r=document)=>r.querySelector(s);
+const typeOf=(mode,concept)=>Object.keys(RESULTS).find(k=>RESULTS[k].mode===mode&&RESULTS[k].concept===concept);
+const resultType=()=>typeOf(S.mode,S.concept);
+const baseUrl=()=>location.href.split("#")[0];
+const shareHash=()=>`#n=${S.n}&bg=${S.bg}&r=${resultType()}&p=${S.cuts.join("-")}`;
+
+function readLink(){
+  if(location.hash.length<2) return null;
+  const q=new URLSearchParams(location.hash.slice(1)), n=q.get("n"), bg=q.get("bg"), r=q.get("r"), p=q.get("p")||"";
+  if(!["2","3","4"].includes(n)||!Object.hasOwn(BACKDROPS,bg)||!Object.hasOwn(RESULTS,r)||!/^[0-5]-[0-5]-[0-5]$/.test(p)) return false;
+  const cuts=p.split("-").map(Number);
+  if(new Set(cuts).size<3) return false;
+  return {...fresh(),screen:"result",n:+n,bg,mode:RESULTS[r].mode,concept:RESULTS[r].concept,cuts};
+}
+let toastTimer;
+function toast(msg){
+  toastEl.textContent=msg; toastEl.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>toastEl.classList.remove("on"),2600);
+}
+
+/* ───────── 화면 ───────── */
+function render(){
+  ({start:renderStart,quiz:renderQuiz,result:renderResult})[S.screen]();
+  scrollTo(0,0);
+  $("h1",app)?.focus({preventScroll:true});
+}
+function renderStart(){
+  app.innerHTML=`<section class="start">
+    <div class="label"><b>필름한칸</b><span>부스 속 필름카메라로 찍는 레트로 포토부스</span></div>
+    <div class="strip" aria-hidden="true"><div class="film">${shot("cinema",figures("lead",0,3))}${shot("card-p",figures("smile",1,2))}${shot("studio",figures("each",0,3))}</div></div>
+    <div class="start-copy"><h1 tabindex="-1">우리 사이,<br>세 컷</h1><p>오늘 우리에게 어울리는 세 컷 포즈를 골라봐요.</p>
+    <button class="btn red" id="go">포즈 골라보기</button></div></section>`;
+  $("#go").onclick=()=>{S.screen="quiz";S.q=0;render()};
+}
+function options(key){
+  if(key==="n") return [2,3,4].map(v=>[v,`${v}명`]);
+  if(key==="bg") return Object.entries(BACKDROPS).map(([v,t])=>[v,`${shot(v)}<b>${t}</b>`]);
+  if(key==="mode") return [["close","찐친 모드","웃고, 기대고, 가까이"],["shy","어사 모드","한 걸음 떨어져, 시선은 따로"]]
+    .map(([v,t,d])=>[v,`${shot(S.bg,figures(typeOf(v,"friends"),0,S.n))}<span><b>${t}</b><small>${d}</small></span>`]);
+  return [["poster","영화 포스터","한 사람을 중심으로 앞뒤로"],["friends","친구 화보","다 같이 나란히"]]
+    .map(([v,t,d])=>[v,`${shot(S.bg,figures(typeOf(S.mode,v),0,S.n))}<span><b>${t}</b><small>${d}</small></span>`]);
+}
+const preview=()=>shot(S.bg,S.n?figures(typeOf(S.mode||"shy",S.concept||"friends"),0,S.n):`<p class="hint">인원을 고르면<br>자리가 보여요</p>`);
+function renderQuiz(){
+  const q=QUESTIONS[S.q], showFinder=S.q<2;
+  app.innerHTML=`<section class="quiz">
+    <div class="bar"><button class="back" id="back">이전</button><div class="steps" aria-hidden="true">${QUESTIONS.map((_,i)=>`<i class="${i<=S.q?"on":""}"></i>`).join("")}</div><output aria-label="진행 단계">${S.q+1}/4</output></div>
+    ${showFinder?`<div class="finder">${preview()}</div>`:""}
+    <div class="ask"><h1 tabindex="-1" id="qt">${q.title}</h1>
+      <div class="opts ${q.cls}" role="radiogroup" aria-labelledby="qt">${options(q.key).map(([v,h])=>`<label class="opt"><input type="radio" name="${q.key}" value="${v}" ${S[q.key]===v?"checked":""}><span class="tile">${h}</span></label>`).join("")}</div></div>
+    <div class="next"><button class="btn red" id="next" ${S[q.key]?"":"disabled"}>${S[q.key]?nextLabel():"하나를 골라 주세요"}</button></div></section>`;
+  app.querySelectorAll("input").forEach(el=>el.onchange=()=>{
+    S[q.key]=q.key==="n"?+el.value:el.value;
+    if(showFinder) $(".finder").innerHTML=preview();
+    const b=$("#next"); b.disabled=false; b.textContent=nextLabel();
+  });
+  $("#back").onclick=()=>{ if(S.q) S.q--; else S.screen="start"; render(); };
+  $("#next").onclick=()=>{
+    if(S.q<3) S.q++;
+    else { S.screen="result"; S.cuts=[0,1,2]; S.cur=0; saveHash(); }
+    render();
+  };
+}
+const nextLabel=()=>S.q<3?"다음":"결과 보기";
+const saveHash=()=>history.replaceState(null,"",shareHash());
+
+const cutHTML=i=>shot(S.bg,figures(resultType(),S.cuts[i],S.n));
+/* 사진 아래 안내: 보고 있는 컷의 번호, 이름, 동작 */
+function showInfo(){
+  const pose=POSES[resultType()][S.cuts[S.cur]];
+  $("#info").innerHTML=`<span class="no">${S.cur+1}/3</span><h3>${pose[0]}</h3><p>${pose[3](S.n)}</p>`;
+  $("#prev").disabled=S.cur===0; $("#nxt").disabled=S.cur===2;
+}
+function renderResult(){
+  const r=RESULTS[resultType()];
+  app.innerHTML=`<section class="result">
+    <article class="rcard">
+      <div class="band"><h1 tabindex="-1">오늘의 필름 한 컷 포즈</h1><b>필름한칸</b></div>
+      <h2 class="name" aria-label="${r.name}">${r.lines.map(l=>`<span>${l}</span>`).join(" ")}</h2><p class="msg">${r.msg}</p>
+      <div class="cuts" id="cuts" tabindex="0" role="group" aria-label="세 컷 포즈, 가로로 넘겨보기">${[0,1,2].map(i=>`<div class="cut">${cutHTML(i)}</div>`).join("")}</div>
+      <div class="info" id="info" aria-live="polite"></div>
+    </article>
+    <div class="acts"><div class="pager"><button class="step" id="prev" aria-label="이전 컷"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn paper" id="other">다른 포즈 보기</button><button class="step" id="nxt" aria-label="다음 컷"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="btn red" id="copy">링크 복사</button><button class="btn" id="again">다시 하기</button></div>
+    <div class="visit"><p>포즈를 골랐다면, 부스에서 만나요.</p><button class="btn paper" id="insta">필름한칸 인스타그램 보기</button></div></section>`;
+  const box=$("#cuts"), step=()=>box.children[1].offsetLeft-box.children[0].offsetLeft;
+  const go=i=>box.scrollTo({left:i*step(),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+  box.onscroll=()=>{ if(!box.isConnected) return; const i=Math.max(0,Math.min(2,Math.round(box.scrollLeft/step()))); if(i!==S.cur){S.cur=i;showInfo();} };
+  $("#prev").onclick=()=>go(S.cur-1); $("#nxt").onclick=()=>go(S.cur+1);
+  $("#other").onclick=openSheet; $("#copy").onclick=copyLink; $("#again").onclick=restart; $("#insta").onclick=openInstagram;
+  showInfo();
+}
+
+/* 보고 있는 컷만 바꾸기. 다른 컷에 이미 있는 포즈는 빼고 보여줘요 */
+function openSheet(){
+  const cut=S.cur, t=resultType(), rest=POSES[t].map((_,i)=>i).filter(i=>!S.cuts.includes(i));
+  sheet.innerHTML=`<h2 id="sheet-title">${cut+1}컷, 어떤 포즈로 바꿀까요?</h2><p>고른 포즈로 ${cut+1}컷만 바뀌어요.</p>
+    <div class="picks">${rest.map(i=>`<button class="pick" data-i="${i}">${shot(S.bg,figures(t,i,S.n))}<span>${POSES[t][i][0]}</span></button>`).join("")}</div>
+    <button class="btn" id="close">지금 포즈 그대로 두기</button>`;
+  sheet.querySelectorAll(".pick").forEach(b=>b.onclick=()=>{
+    S.cuts[cut]=+b.dataset.i; saveHash(); sheet.close();
+    const el=$("#cuts").children[cut]; el.innerHTML=cutHTML(cut);
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); showInfo();
+    $(".linkbox")?.remove();
+    toast(`${cut+1}컷 포즈를 바꿨어요`);
+  });
+  $("#close",sheet).onclick=()=>sheet.close();
+  sheet.showModal();
+}
+sheet.addEventListener("click",e=>{ if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top) sheet.close(); });
+
+async function copyLink(){
+  const url=baseUrl()+shareHash(); let ok=false;
+  try{ await navigator.clipboard.writeText(url); ok=true; }
+  catch{
+    const ta=document.createElement("textarea"); ta.value=url; ta.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";
+    document.body.append(ta); ta.select(); try{ ok=document.execCommand("copy"); }catch{} ta.remove();
+  }
+  $(".linkbox")?.remove();
+  if(ok) return toast("링크를 복사했어요");
+  const l=document.createElement("label"); l.className="linkbox"; l.innerHTML="자동으로 복사되지 않았어요. 아래 주소를 길게 눌러 복사해 주세요.<input readonly>";
+  $("#again").after(l); const f=$("input",l); f.value=url; f.focus(); f.select();
+}
+function restart(){
+  S=fresh(); history.replaceState(null,"",location.pathname+location.search); render();
+}
+function openInstagram(){
+  let u; try{ u=new URL(CONFIG.instagramUrl.trim()); }catch{}
+  if(u&&u.protocol==="https:") window.open(u.href,"_blank","noopener");
+  else toast("인스타그램 링크는 아직 준비 중이에요");
+}
+
+function boot(){
+  const linked=readLink(); if(sheet.open) sheet.close();
+  S=linked||fresh(); render();
+  if(linked===false) toast("링크를 읽지 못했어요. 처음부터 골라봐요");
+}
+addEventListener("hashchange",boot);
+boot();
+</script>
+</body>
+</html>
