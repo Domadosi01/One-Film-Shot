@@ -18,7 +18,9 @@
    예: "https://www.instagram.com/계정이름/"
    비워 두면 버튼을 눌렀을 때 "준비 중"이라고 안내합니다. */
 const CONFIG = {
-  instagramUrl: ""
+  instagramUrl: "",
+  /* 구글 폼의 "미리 채워진 링크". TYPE 자리에 결과 유형 이름이 자동으로 들어가요. */
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSdV56tKyZLkfsIJoWpCl_QPa4wZL3FFrkrK-sqwQKJqUAeiGw/viewform?usp=pp_url&entry.167292837=TYPE"
 };
 </script>
 
@@ -410,12 +412,12 @@ function renderResult(){
       <div class="info" id="info" aria-live="polite"></div>
     </article>
     <div class="acts"><div class="pager"><button class="step" id="prev" aria-label="이전 컷"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn paper" id="other">다른 포즈 보기</button><button class="step" id="nxt" aria-label="다음 컷"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="btn red" id="copy">링크 복사</button><button class="btn" id="again">다시 하기</button></div>
-    <div class="visit"><p>포즈를 골랐다면, 부스에서 만나요.</p><button class="btn paper" id="insta">필름한칸 인스타그램 보기</button></div></section>`;
+    <div class="visit"><p>포즈를 골랐다면, 부스에서 만나요.</p><button class="btn paper" id="form">구글 폼으로 답하기</button></div></section>`;
   const box=$("#cuts"), step=()=>box.children[1].offsetLeft-box.children[0].offsetLeft;
   const go=i=>box.scrollTo({left:i*step(),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
   box.onscroll=()=>{ if(!box.isConnected) return; const i=Math.max(0,Math.min(2,Math.round(box.scrollLeft/step()))); if(i!==S.cur){S.cur=i;showInfo();} };
   $("#prev").onclick=()=>go(S.cur-1); $("#nxt").onclick=()=>go(S.cur+1);
-  $("#other").onclick=openSheet; $("#copy").onclick=copyLink; $("#again").onclick=restart; $("#insta").onclick=openInstagram;
+  $("#other").onclick=openSheet; $("#copy").onclick=copyLink; $("#again").onclick=restart; $("#form").onclick=openForm;
   showInfo();
 }
 
@@ -451,6 +453,13 @@ async function copyLink(){
 }
 function restart(){
   S=fresh(); history.replaceState(null,"",location.pathname+location.search); render();
+}
+/* 한글 이름은 주소에서 깨지지 않게 바꿔서 넣어요 */
+const formLink=()=>CONFIG.formUrl.trim().replace("TYPE",()=>encodeURIComponent(RESULTS[resultType()].name));
+function openForm(){
+  let u; try{ u=new URL(formLink()); }catch{}
+  if(u&&u.protocol==="https:") window.open(u.href,"_blank","noopener");
+  else toast("구글 폼 링크는 아직 준비 중이에요");
 }
 function openInstagram(){
   let u; try{ u=new URL(CONFIG.instagramUrl.trim()); }catch{}
